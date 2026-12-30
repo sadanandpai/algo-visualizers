@@ -138,6 +138,7 @@ function PathControls({ defaultSpeed }: Props) {
       <Modals content={pathSearchAlgoInfo} />
       <button
         data-testid="compare"
+        aria-label="Compare"
         aria-pressed={compare}
         onClick={handleCompareToggle}
         disabled={status === Status.Generating}
@@ -209,6 +210,7 @@ function PathControls({ defaultSpeed }: Props) {
       <button
         className={`${classes.play}`}
         data-testid="player"
+        aria-label="Play path finder"
         disabled={disabled || (compare ? racers.length < 2 : !pathFinder)}
         data-tooltip="Play"
         onClick={() => handlePlay()}
@@ -220,7 +222,7 @@ function PathControls({ defaultSpeed }: Props) {
         <>
           <button
             data-testid="race-pause"
-            aria-pressed={racePaused}
+            aria-label={racePaused ? 'Resume' : 'Pause'}
             onClick={() => dispatch(racePaused ? resumeRace() : pauseRace())}
             data-tooltip={racePaused ? 'Resume' : 'Pause'}
           >
@@ -229,6 +231,7 @@ function PathControls({ defaultSpeed }: Props) {
 
           <button
             data-testid="race-step"
+            aria-label="Step"
             onClick={() => dispatch(stepRace())}
             disabled={!racePaused}
             data-tooltip="Step"
@@ -240,6 +243,7 @@ function PathControls({ defaultSpeed }: Props) {
 
       <button
         data-testid="clear"
+        aria-label="Clear path"
         onClick={handleClear}
         disabled={status === Status.Generating}
         data-tooltip="clear"
