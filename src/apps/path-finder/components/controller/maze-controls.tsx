@@ -86,6 +86,7 @@ function MazeControls({ defaultSpeed }: Props) {
       <button
         className={classes.play}
         data-testid="generate-maze"
+        aria-label="Generate maze"
         onClick={() => mazeClickHandler()}
         data-tooltip="Play"
         disabled={disabled || !maze}
@@ -93,7 +94,12 @@ function MazeControls({ defaultSpeed }: Props) {
         <Play size={20} />
       </button>
 
-      <button data-testid="reset" onClick={handleReset} data-tooltip="Reset">
+      <button
+        data-testid="reset"
+        aria-label="Reset"
+        onClick={handleReset}
+        data-tooltip="Reset"
+      >
         <Trash size={20} />
       </button>
     </div>
